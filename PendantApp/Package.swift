@@ -9,7 +9,11 @@ let package = Package(
         .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.18.0"),
     ],
     targets: [
-        .executableTarget(name: "PendantApp", path: "Sources/PendantApp"),
+        // The pendant's Bluetooth protocol and audio handling in plain Swift,
+        // with no dependencies, so it can be shared with an iPhone app.
+        .target(name: "PendantKit", path: "Sources/PendantKit"),
+        .executableTarget(name: "PendantKitCheck", dependencies: ["PendantKit"], path: "Sources/PendantKitCheck"),
+        .executableTarget(name: "PendantApp", dependencies: ["PendantKit"], path: "Sources/PendantApp"),
         // Separate command-line tool so transcription runs in its own
         // low-priority process and frees its memory when it finishes.
         .executableTarget(
